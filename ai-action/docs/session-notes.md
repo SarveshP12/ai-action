@@ -19,7 +19,7 @@ T-001 scaffold is built and verified on branch `feat/T-001-scaffold` (status: in
 ## Open questions
 
 - Only 6 of the 29 task READMEs exist in `docs/tasks/` (T-001, T-002, T-013, T-017, T-022, T-025), though the phase READMEs link all of them. T-004's README is missing, so the D-06 note for its section 14 lives in `decisions.md` instead.
-- `main` has no commits. Decide how the setup and T-001 branches reach the default branch (PR into `main`, or push the setup branch as `main`).
+- Remote: `origin` = github.com/SarveshP12/ai-action (**public**). The setup branch was pushed as `main`; T-001 is PR #1 into `main`, waiting for a human review and merge.
 - D-07 DECIDED: Vercel + Render + Neon. Install the Neon vendor skill (D-28, command in `docs/tooling.md`).
 - Decisions still open: [D-10](decisions.md#d-10), [D-15](decisions.md#d-15), [D-16](decisions.md#d-16), [D-22](decisions.md#d-22).
 - `/api/v1/schema/` is public in prod (no data); Swagger UI is dev-only. Confirm this in the T-001 PR.
@@ -42,6 +42,6 @@ T-001 scaffold is built and verified on branch `feat/T-001-scaffold` (status: in
 
 ## Next up
 
-1. T-001 self-review done (all boxes ticked). Open the PR once you decide how branches reach `main`.
+1. Review and merge PR #1 (T-001), then verify the quick-start on a fresh clone.
 2. T-002 deploy skeleton (Vercel + Render + Neon).
 3. T-004 auth + role routing (`src/proxy.ts`; `cacheComponents` is on) → GATE-1.
