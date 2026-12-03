@@ -24,8 +24,24 @@ T-001 scaffold is built and verified on branch `feat/T-001-scaffold` (status: in
 - Decisions still open: [D-10](decisions.md#d-10), [D-15](decisions.md#d-15), [D-16](decisions.md#d-16), [D-22](decisions.md#d-22).
 - `/api/v1/schema/` is public in prod (no data); Swagger UI is dev-only. Confirm this in the T-001 PR.
 
+- T-001 review agents ran (backend, frontend, security). All Highs and Mediums are fixed on `feat/T-001-scaffold`. The main ones:
+  - asgi/wsgi now default to prod settings (fail closed);
+  - unhandled 500s roll back;
+  - validation redaction now covers form lists, query params and nested keys;
+  - logs drop %-args;
+  - the Gemini test guard can't be swallowed;
+  - the MSW test proves the "error" strategy.
+- Deferred review items, each needing a decision or a later task:
+  - `/api/v1/schema/` is public in prod and maps the `/staff/*` surface. Make it DEBUG-only or admin-only in T-004 (decide in the PR).
+  - T-002: set `API_INTERNAL_URL` for Vercel Build/Preview; use the **pooled** Neon URL (`CONN_MAX_AGE=0` under ASGI); add `metadataBase`, an OG image and `app/robots.ts`.
+  - T-026: frontend security headers (CSP, frame-ancestors).
+  - When the root layout gains logic: `global-error.tsx`.
+  - Before T-008 reuses Button: reduced-motion variants.
+  - Pick one trailing-slash convention (`health` has none, `schema/` and `docs/` do).
+  - Proposed for CLAUDE.md rule 5 (not applied): log messages are constant event names, and URL paths never carry emails or free text.
+
 ## Next up
 
-1. Run the T-001 review agents (`backend-code-reviewer`, `frontend-code-reviewer`, `security-reviewer`) and `self-review-checklist`, then open the PR.
+1. Run `self-review-checklist` for T-001, then open the PR.
 2. T-002 deploy skeleton (Vercel + Render + Neon).
 3. T-004 auth + role routing (`src/proxy.ts`; `cacheComponents` is on) → GATE-1.

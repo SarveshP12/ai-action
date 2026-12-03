@@ -6,17 +6,20 @@ from datetime import UTC, datetime
 from core.middleware.request_id import request_id_var
 
 # Only these `extra=` keys are ever written. Anything else (a body, an email, a summary)
-# passed via extra= is dropped, so new code cannot leak PII into logs by accident.
+# passed via extra= is dropped.
 ALLOWED_EXTRA = ("request_id", "path", "method", "status", "duration_ms")
 
 
 class JsonFormatter(logging.Formatter):
+    """Writes the message template only, never its %-args: `logger.info("x %s", email)` logs
+    "x %s". Log messages are constant event names; data goes in allowlisted extra= keys."""
+
     def format(self, record: logging.LogRecord) -> str:
         entry: dict[str, object] = {
             "ts": datetime.fromtimestamp(record.created, UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,
-            "msg": record.getMessage(),
+            "msg": str(record.msg),
             "request_id": getattr(record, "request_id", None) or request_id_var.get(),
         }
         for key in ALLOWED_EXTRA[1:]:

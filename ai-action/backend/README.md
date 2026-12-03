@@ -6,7 +6,7 @@
 docker compose up -d --wait db        # from ai-action/: Postgres 16 + pgvector on 127.0.0.1:5433
 uv sync && cp .env.example .env       # from backend/
 uv run python manage.py migrate
-uv run uvicorn config.asgi:application --reload --port 8000 --no-access-log
+uv run uvicorn config.asgi:application --env-file .env --reload --port 8000 --no-access-log
 curl -i http://localhost:8000/api/v1/health   # Swagger UI (dev only): /api/v1/docs/
 ```
 

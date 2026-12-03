@@ -1,7 +1,9 @@
 export default function Loading() {
   return (
-    <p role="status" className="p-8 text-muted-foreground">
-      Loading…
-    </p>
+    <main id="main" tabIndex={-1} className="p-8">
+      <p role="status" className="text-muted-foreground">
+        Loading…
+      </p>
+    </main>
   );
 }

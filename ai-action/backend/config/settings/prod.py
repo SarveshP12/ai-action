@@ -8,11 +8,7 @@ from .base import *  # noqa: F403
 
 DEBUG = False
 SECRET_KEY = require("SECRET_KEY")
-DATABASES = {
-    "default": dj_database_url.parse(
-        require("DATABASE_URL"), conn_max_age=60, conn_health_checks=True
-    )
-}
+DATABASES = {"default": dj_database_url.parse(require("DATABASE_URL"), conn_max_age=0)}
 DATABASES["default"]["ATOMIC_REQUESTS"] = True
 ALLOWED_HOSTS = csv(require("ALLOWED_HOSTS"))
 CORS_ALLOWED_ORIGINS = csv(require("CORS_ALLOWED_ORIGINS"))

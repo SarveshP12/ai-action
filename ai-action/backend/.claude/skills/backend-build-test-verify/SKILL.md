@@ -23,9 +23,9 @@ All commands run from `ai-action/backend/` unless noted. Tests need the compose 
 | Django checks | `DJANGO_SETTINGS_MODULE=config.settings.prod SECRET_KEY=… DATABASE_URL=… ALLOWED_HOSTS=… CORS_ALLOWED_ORIGINS=… CSRF_TRUSTED_ORIGINS=… uv run python manage.py check --deploy` (fake values are fine) | "no issues" |
 | Dependency audit | `uv run pip-audit` | no unwaived high/critical |
 | OpenAPI schema | `uv run python manage.py spectacular --file schema.yml --validate --fail-on-warn` | exits 0 |
-| Run the API | `uv run uvicorn config.asgi:application --reload --port 8000 --no-access-log` | `curl -i http://localhost:8000/api/v1/health` → 200 + `X-Request-ID` |
+| Run the API | `uv run uvicorn config.asgi:application --env-file .env --reload --port 8000 --no-access-log` | `curl -i http://localhost:8000/api/v1/health` → 200 + `X-Request-ID` |
 
-Always pass `--no-access-log` to uvicorn: its access log includes query strings. `RequestIDMiddleware` writes a PII-free access line instead.
+Pass `--no-access-log` to uvicorn: its access log includes query strings. `LOGGING` also silences `uvicorn.access` and `django.server` as a backstop; `RequestIDMiddleware` writes the PII-free access line. The ASGI/WSGI entry points default to **prod** settings (fail closed), so local runs load `.env` via `--env-file`.
 
 ## Test markers
 

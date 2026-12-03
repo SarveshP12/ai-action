@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function LandingPage() {
   return (
-    <main id="main" className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 p-8">
+    <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 p-8">
       <h1 className="text-3xl font-semibold tracking-tight">
         {publicConfig.NEXT_PUBLIC_APP_NAME}: AI ACTION
       </h1>

@@ -23,8 +23,9 @@ INSTALLED_APPS = [
 
 # T-004 adds AuthenticationMiddleware; T-005 adds core.middleware.rls.RLSContextMiddleware after it.
 MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
+    # First, so every response (including SSL redirects) gets an ID and an access line.
     "core.middleware.request_id.RequestIDMiddleware",
+    "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -47,8 +48,9 @@ TEMPLATES = [
 DATABASES = {
     "default": dj_database_url.config(
         default="postgres://postgres:postgres@127.0.0.1:5433/ai_action",
-        conn_max_age=60,
-        conn_health_checks=True,
+        # Persistent connections leak under ASGI (each request runs in its own thread
+        # context). Pooling comes from the host's pooled URL (Neon) instead; see T-002.
+        conn_max_age=0,
     )
 }
 DATABASES["default"]["ATOMIC_REQUESTS"] = True
@@ -95,5 +97,9 @@ LOGGING = {
     "loggers": {
         # Django's request logger repeats what the access log and the envelope handler log.
         "django.request": {"level": "ERROR"},
+        # These write the full request line, query string included. RequestIDMiddleware
+        # writes the PII-free access line instead, so they are off whatever CLI flags are used.
+        "uvicorn.access": {"handlers": [], "propagate": False, "level": "CRITICAL"},
+        "django.server": {"level": "ERROR"},
     },
 }

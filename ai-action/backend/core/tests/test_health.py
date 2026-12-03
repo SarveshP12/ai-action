@@ -35,12 +35,27 @@ def test_docs_not_mounted_when_debug_false(client: Client) -> None:
         clear_url_caches()
 
 
-def test_prod_settings_fail_fast_without_secret_key(monkeypatch: pytest.MonkeyPatch) -> None:
+PROD_REQUIRED = {
+    "SECRET_KEY": "fake-secret-value-1",
+    "DATABASE_URL": "postgres://u:fake-db-password@127.0.0.1:5433/x",
+    "ALLOWED_HOSTS": "api.example.com",
+    "CORS_ALLOWED_ORIGINS": "https://app.example.com",
+    "CSRF_TRUSTED_ORIGINS": "https://app.example.com",
+}
+
+
+@pytest.mark.parametrize("missing", list(PROD_REQUIRED))
+def test_prod_settings_fail_fast_naming_the_missing_var(
+    monkeypatch: pytest.MonkeyPatch, missing: str
+) -> None:
     import sys
 
     from django.core.exceptions import ImproperlyConfigured
 
-    monkeypatch.delenv("SECRET_KEY", raising=False)
+    for name, value in PROD_REQUIRED.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.delenv(missing)
     monkeypatch.delitem(sys.modules, "config.settings.prod", raising=False)
-    with pytest.raises(ImproperlyConfigured, match="SECRET_KEY"):
+    with pytest.raises(ImproperlyConfigured, match=missing) as excinfo:
         importlib.import_module("config.settings.prod")
+    assert not any(value in str(excinfo.value) for value in PROD_REQUIRED.values())

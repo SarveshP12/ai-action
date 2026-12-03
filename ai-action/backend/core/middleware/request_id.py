@@ -31,19 +31,21 @@ class RequestIDMiddleware:
         request.request_id = request_id  # type: ignore[attr-defined]
         token = request_id_var.set(request_id)
         start = time.perf_counter()
+        status = 500  # if a later middleware raises, the access line still gets written
         try:
             response = self.get_response(request)
             response["X-Request-ID"] = request_id
+            status = response.status_code
+            return response
+        finally:
             access_log.info(
                 "request",
                 extra={
                     "request_id": request_id,
                     "method": request.method,
                     "path": request.path,
-                    "status": response.status_code,
+                    "status": status,
                     "duration_ms": round((time.perf_counter() - start) * 1000, 1),
                 },
             )
-            return response
-        finally:
             request_id_var.reset(token)
