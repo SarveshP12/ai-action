@@ -1,0 +1,67 @@
+[project]
+name = "ai-action-api"
+version = "0.1.0"
+description = "AI ACTION DRF API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "argon2-cffi>=25.1.0",
+    "cryptography>=51.0.0",
+    "dj-database-url>=3.1.2",
+    "django>=5.1,<6",
+    "django-cors-headers>=4.9.0",
+    "djangorestframework>=3.18.3",
+    "djangorestframework-simplejwt>=5.5.1",
+    "drf-spectacular>=0.30.0",
+    "google-genai>=3.7.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.9",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1.2",
+    "djangorestframework-stubs>=3.18.2",
+    "mypy>=2.4.1",
+    "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "python-dotenv>=1.2.4",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# A Django app, not an installable package.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+# assert is how pytest tests are written
+"**/tests/**" = ["S101"]
+"conftest.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+exclude = ["^\\.venv/"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.dev"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.dev"
+addopts = "-m 'not gemini' --strict-markers"
+markers = [
+    "safety: safety-critical suite, never skipped",
+    "gemini: calls the real Gemini API, manual only",
+]

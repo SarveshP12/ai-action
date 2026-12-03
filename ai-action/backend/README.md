@@ -1,6 +1,16 @@
 # backend/: Django REST Framework API
 
-> **No code yet.** T-001 scaffolds this folder. Until then this README describes what will be built here.
+## Quick start
+
+```bash
+docker compose up -d --wait db        # from ai-action/: Postgres 16 + pgvector on 127.0.0.1:5433
+uv sync && cp .env.example .env       # from backend/
+uv run python manage.py migrate
+uv run uvicorn config.asgi:application --reload --port 8000 --no-access-log
+curl -i http://localhost:8000/api/v1/health   # Swagger UI (dev only): /api/v1/docs/
+```
+
+Checks: see the `backend-build-test-verify` skill.
 
 One DRF API serves all portals (Student, Staff/PAT, Executive, Admin). It owns every security decision:
 - DRF permission classes and department-scoped querysets are the real authorisation gate, backed by Postgres row-level security;

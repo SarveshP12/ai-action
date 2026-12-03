@@ -17,7 +17,7 @@ Status values: `todo` · `in-progress` · `in-review` · `done` · `cut`. Owners
 
 | ID | Title | Phase | Priority | Depends on | Est | Owner | Status |
 |---|---|---|---|---|---|---|---|
-| [T-001](phase-1-foundations/T-001-scaffold/README.md) | Scaffold Next 16 + DRF + Postgres/pgvector; fill real commands | 1 | P0 | none | 0.5d | unassigned | todo |
+| [T-001](phase-1-foundations/T-001-scaffold/README.md) | Scaffold Next 16 + DRF + Postgres/pgvector; fill real commands | 1 | P0 | none | 0.5d | unassigned | in review |
 | [T-002](phase-1-foundations/T-002-deploy-skeleton/README.md) | Deploy skeleton day 1 (Vercel + API host + DB), health check | 1 | P0 | T-001 | 0.5d | unassigned | todo |
 | [T-003](phase-1-foundations/T-003-ci-pipeline/README.md) | CI workflow (path-filtered, safety suite required) | 1 | P1 | T-001 | 0.25d | unassigned | todo |
 | [T-004](phase-1-foundations/T-004-auth-role-routing/README.md) | Auth: JWT cookies, roles, role routing, demo role switcher | 1 | P0 | T-001 | 1d | unassigned | todo |

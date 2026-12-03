@@ -23,7 +23,7 @@ On the **deployed URL**, a judge can:
 
 | ID | Title | Priority | Est | Owner | Status |
 |---|---|---|---|---|---|
-| [T-001](T-001-scaffold/README.md) | Scaffold Next 16 + DRF + Postgres/pgvector; fill real commands | P0 | 0.5d | unassigned | todo |
+| [T-001](T-001-scaffold/README.md) | Scaffold Next 16 + DRF + Postgres/pgvector; fill real commands | P0 | 0.5d | unassigned | in review |
 | [T-002](T-002-deploy-skeleton/README.md) | Deploy skeleton day 1, health check | P0 | 0.5d | unassigned | todo |
 | [T-003](T-003-ci-pipeline/README.md) | CI workflow (path-filtered) | P1 | 0.25d | unassigned | todo |
 | [T-004](T-004-auth-role-routing/README.md) | Auth, JWT cookies, roles, routing, role switcher | P0 | 1d | unassigned | todo |

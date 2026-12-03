@@ -1,6 +1,15 @@
 # frontend/: Next.js 16 app (all portals)
 
-> **No code yet.** T-001 scaffolds this folder. Until then this README describes what will be built here.
+## Quick start
+
+```bash
+npm ci                          # from frontend/ (Next.js 16.5, React 19.3)
+cp .env.example .env.local
+npm run dev                     # http://localhost:3000
+npm run lint && npm run typecheck && npm test -- --run && npm run build
+```
+
+Checks: see the `frontend-build-test-verify` skill. `AGENTS.md` is written by `next dev` itself; keep it committed.
 
 One Next.js 16 App Router app (TypeScript, Tailwind + shadcn/ui, hosted on Vercel) renders four portals from route groups: `(student)`, `(staff)`, `(pat)`, `(exec)`, `(admin)`, plus `(public)` for the landing and login pages.
 - The browser talks only to this origin. `src/app/api/v1/[...path]/route.ts` proxies to DRF, so JWT cookies stay first-party ([D-08](../docs/decisions.md#d-08)).

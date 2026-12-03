@@ -7,24 +7,27 @@ description: Use when finishing any backend change in AI ACTION, before claiming
 
 **Rule:** you may not say "done", "fixed" or "tests pass" until you have run the commands below in this session and read their output. Quote the summary line (e.g. `142 passed, 0 failed`) in your reply or PR. If a command fails, show the failure and fix it, or report it. Never paper over it.
 
-## Commands (placeholders)
+## Commands
 
-All commands run from `ai-action/backend/`. **They don't exist yet. `TODO: confirm in T-001`**, which replaces every placeholder with the real command and deletes this notice.
+All commands run from `ai-action/backend/` unless noted. Tests need the compose DB running (`config.settings.dev` reads `backend/.env`; default DB is `127.0.0.1:5433`).
 
 | Step | Command | Pass condition |
 |---|---|---|
-| Install | `TODO: confirm in T-001` (expected: `uv sync` or `pip install -r requirements-dev.txt`) | exits 0 |
-| Lint + format | `TODO: confirm in T-001` (expected: `ruff check . && ruff format --check .`) | no findings |
-| Type check | `TODO: confirm in T-001` (expected: `mypy .` with django-stubs) | no errors |
-| Migrations check | `TODO: confirm in T-001` (expected: `python manage.py makemigrations --check --dry-run`) | "No changes detected" |
-| Unit + integration tests | `TODO: confirm in T-001` (expected: `pytest -q`) | 0 failed |
-| Safety suites only | `TODO: confirm in T-001` (expected: `pytest -q -m safety`) | 0 failed; crisis recall 100% |
-| Django checks | `TODO: confirm in T-001` (expected: `python manage.py check --deploy` with prod settings) | no errors |
-| Dependency audit | `TODO: confirm in T-001` (expected: `pip-audit`) | no unwaived high/critical |
-| OpenAPI schema | `TODO: confirm in T-001` (expected: `python manage.py spectacular --file schema.yml --validate`) | no warnings |
-| Local stack | `TODO: confirm in T-001` (expected: `docker compose up -d db` from `ai-action/`) | db healthy |
+| Local stack | `docker compose up -d --wait db` (from `ai-action/`) | db healthy |
+| Install | `uv sync` (CI / host: `uv sync --frozen`) | exits 0 |
+| Lint + format | `uv run ruff check . && uv run ruff format --check .` | no findings |
+| Type check | `uv run mypy .` | "Success: no issues found" |
+| Migrations check | `uv run python manage.py makemigrations --check --dry-run` | "No changes detected" |
+| Unit + integration tests | `uv run pytest -q` | 0 failed |
+| Safety suites only | `uv run pytest -q -m safety` | 0 failed; crisis recall 100%. Until the first `safety` test lands (T-004+), 0 are selected and pytest exits 5 |
+| Django checks | `DJANGO_SETTINGS_MODULE=config.settings.prod SECRET_KEY=… DATABASE_URL=… ALLOWED_HOSTS=… CORS_ALLOWED_ORIGINS=… CSRF_TRUSTED_ORIGINS=… uv run python manage.py check --deploy` (fake values are fine) | "no issues" |
+| Dependency audit | `uv run pip-audit` | no unwaived high/critical |
+| OpenAPI schema | `uv run python manage.py spectacular --file schema.yml --validate --fail-on-warn` | exits 0 |
+| Run the API | `uv run uvicorn config.asgi:application --reload --port 8000 --no-access-log` | `curl -i http://localhost:8000/api/v1/health` → 200 + `X-Request-ID` |
 
-## Test markers (create in T-001)
+Always pass `--no-access-log` to uvicorn: its access log includes query strings. `RequestIDMiddleware` writes a PII-free access line instead.
+
+## Test markers
 
 - `safety`: CrisisDetector fixtures, crisis-before-LLM ordering, consent gate, isolation matrix, `is_approved` filter. These must **never** be skipped or xfailed.
 - `gemini`: tests that call the real API. Skipped by default; run manually with a key. Everything else mocks Gemini.

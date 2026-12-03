@@ -7,21 +7,23 @@ description: Use when finishing any frontend change in AI ACTION, before claimin
 
 **Rule:** no "done", "fixed" or "passes" until you have run these commands in this session and read the output. Quote the summary lines (test counts, build route table) in your reply or PR. If something fails, show it.
 
-## Commands (placeholders)
+## Commands
 
-All commands run from `ai-action/frontend/`. **`TODO: confirm in T-001`**: T-001 replaces each placeholder with the real command and deletes this notice.
+All commands run from `ai-action/frontend/`. Verified in T-001 on Next.js 16.5.0, Vitest 4, MSW 3.
 
 | Step | Command | Pass condition |
 |---|---|---|
-| Install | `TODO: confirm in T-001` (expected: `npm ci` or `pnpm install --frozen-lockfile`) | exits 0 |
-| Lint | `TODO: confirm in T-001` (expected: `npm run lint`) | 0 errors |
-| Typecheck | `TODO: confirm in T-001` (expected: `npm run typecheck` → `tsc --noEmit`) | 0 errors |
-| Unit/component tests | `TODO: confirm in T-001` (expected: `npm test -- --run`) | 0 failed |
-| Safety tests only | `TODO: confirm in T-001` (expected: `npm test -- --run src/test/safety`) | S1–S10 pass |
-| Build | `TODO: confirm in T-001` (expected: `npm run build`) | succeeds; route sizes within `performance` budgets |
+| Install | `npm ci` | exits 0 |
+| Lint | `npm run lint` (`eslint .`) | 0 errors |
+| Typecheck | `npm run typecheck` (`next typegen && tsc --noEmit`; typegen creates the `LayoutProps`/`PageProps` globals) | 0 errors |
+| Unit/component tests | `npm test -- --run` | 0 failed |
+| Safety tests only | `npm test -- --run src/test/safety` | S1–S10 pass (no tests until T-008) |
+| Build | `npm run build` | succeeds; route sizes within `performance` budgets |
 | E2E (after T-025) | `TODO: confirm in T-025` (expected: `npx playwright test`) | 0 failed |
-| Dependency audit | `TODO: confirm in T-001` (expected: `npm audit --omit=dev`) | no unwaived high/critical |
-| Env audit | vendor `nextjs-env-config` script | no secret-looking `NEXT_PUBLIC_*` |
+| Dependency audit | `npm audit --omit=dev` | no unwaived high/critical |
+| Env audit | `python .claude/skills/nextjs-env-config/scripts/env_audit.py .` | 0 high, 0 medium |
+
+MSW 3 note: the unhandled-request option is `server.listen({ onUnhandledFrame: "error" })` (renamed from `onUnhandledRequest`), set in `src/test/setup.ts`.
 
 ## Verify beyond green
 
