@@ -32,7 +32,7 @@ T-001 scaffold is built and verified on branch `feat/T-001-scaffold` (status: in
   - the Gemini test guard can't be swallowed;
   - the MSW test proves the "error" strategy.
 - Deferred review items, each needing a decision or a later task:
-  - `/api/v1/schema/` is public in prod and maps the `/staff/*` surface. Make it DEBUG-only or admin-only in T-004 (decide in the PR).
+  - `/api/v1/schema/` is public in prod and maps the `/staff/*` surface: [D-29](decisions.md#d-29), proposed admin-only in T-004.
   - T-002: set `API_INTERNAL_URL` for Vercel Build/Preview; use the **pooled** Neon URL (`CONN_MAX_AGE=0` under ASGI); add `metadataBase`, an OG image and `app/robots.ts`.
   - T-026: frontend security headers (CSP, frame-ancestors).
   - When the root layout gains logic: `global-error.tsx`.
@@ -42,6 +42,6 @@ T-001 scaffold is built and verified on branch `feat/T-001-scaffold` (status: in
 
 ## Next up
 
-1. Run `self-review-checklist` for T-001, then open the PR.
+1. T-001 self-review done (all boxes ticked). Open the PR once you decide how branches reach `main`.
 2. T-002 deploy skeleton (Vercel + Render + Neon).
 3. T-004 auth + role routing (`src/proxy.ts`; `cacheComponents` is on) → GATE-1.

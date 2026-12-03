@@ -37,6 +37,7 @@ When the PRD and the brief disagree, the PRD wins and the conflict is logged her
 | [D-26](#d-26) | Crisis helpline set and campus security number | DECISION NEEDED |
 | [D-27](#d-27) | Day-1 gate timing (3 Dec) | DECIDED |
 | [D-28](#d-28) | Neon vendor skill install deferred | DECIDED |
+| [D-29](#d-29) | OpenAPI schema visibility in production | DECISION NEEDED |
 
 ---
 
@@ -155,6 +156,11 @@ NFR-4 requires that prompts are not used for training. Per Google's terms, free-
 
 ## D-28
 **Neon vendor skill.** DECIDED. `neondatabase/agent-skills` is installed only once [D-07](#d-07) picks Neon. Until then it is listed in `docs/tooling.md` as "needs human".
+
+## D-29
+**OpenAPI schema visibility in production.** DECISION NEEDED (raised by the T-001 security review).
+`/api/v1/schema/` is public in every environment (no data in it); Swagger UI is dev-only. Once T-004 lands, the public schema lists every `/staff/*` endpoint for anyone.
+Options: (a) keep public, so the pitch can show the typed contract (NFR-13); (b) mount the schema only when `DEBUG`; (c) in prod, require `IsSystemAdmin` via `SPECTACULAR_SETTINGS["SERVE_PERMISSIONS"]`. **Proposed: (c)**, done in T-004 when roles exist. The committed `backend/schema.yml` still documents the contract for the team.
 
 ## Ponytail conflict notes
 
