@@ -15,7 +15,7 @@ When the PRD and the brief disagree, the PRD wins and the conflict is logged her
 | [D-04](#d-04) | API prefix `/api/v1/` | DECIDED |
 | [D-05](#d-05) | WCAG 2.2 AA (PRD) over 2.1 AA (setup prompt) | DECIDED |
 | [D-06](#d-06) | Next.js 16 `proxy.ts` replaces "middleware" | DECIDED |
-| [D-07](#d-07) | Hosting: API host and Postgres host | DECISION NEEDED |
+| [D-07](#d-07) | Hosting: Vercel + Render (API) + Neon (Postgres) | DECIDED |
 | [D-08](#d-08) | Cookies across domains: proxy the API through Next.js | PROPOSED |
 | [D-09](#d-09) | Styling: Tailwind + shadcn/ui | DECIDED |
 | [D-10](#d-10) | The 15 department names | DECISION NEEDED |
@@ -67,11 +67,11 @@ PRD §6.1/§9 say "Next.js middleware". In Next.js 16, `middleware.ts` was renam
 Also note for T-004: the scaffold enables `cacheComponents: true`, so layouts that read `cookies()` need a `<Suspense>` boundary.
 
 ## D-07
-**Hosting.** DECISION NEEDED (PRD: "decide by 3 Dec").
+**Hosting.** DECIDED (3 Dec 2026).
 Frontend: **Vercel** (fixed by the PRD).
-API: Render, Railway or Fly.io. **Proposed: Render** (free web service plus env groups, a simple Docker or native Python deploy, and a health-check path).
-Postgres: Neon or Supabase. **Proposed: Neon** (pgvector supported, branching for previews). Supabase's auth/client SDKs are not used either way.
-Blocks: T-002, T-026, the `ci-cd-pipeline` skill, and the Neon vendor skill ([D-28](#d-28)).
+API: **Render** (free web service plus env groups, a simple Docker or native Python deploy, and a health-check path). Alternatives considered: Railway, Fly.io.
+Postgres: **Neon** (pgvector supported, branching for previews). Alternative considered: Supabase (its auth/client SDKs would not have been used either way).
+Unblocks: T-002, T-026, the `ci-cd-pipeline` skill, and the Neon vendor skill install ([D-28](#d-28)).
 
 ## D-08
 **Cookies across domains.** PROPOSED.
