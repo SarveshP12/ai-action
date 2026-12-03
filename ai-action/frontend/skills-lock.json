@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "nextjs-app-router-patterns": {
+      "commit": "6ecfb1ebfeaadf9cba48029e16c53dfc1136365d",
+      "computedHash": "4d8aaaee72ca822e018abb14378dfdf64f82cfeb78f0982b2b4fdbb2f615d98d",
+      "skillPath": "skills/nextjs-app-router-patterns/SKILL.md",
+      "source": "saizul/nextjs-react-skills",
+      "sourceType": "github"
+    },
+    "nextjs-env-config": {
+      "commit": "6ecfb1ebfeaadf9cba48029e16c53dfc1136365d",
+      "computedHash": "b52e86390ff4633cfe4c855b3843983f781e02210c51bc07a11b48e06323dd9f",
+      "skillPath": "skills/nextjs-env-config/SKILL.md",
+      "source": "saizul/nextjs-react-skills",
+      "sourceType": "github"
+    },
+    "react-accessibility-review": {
+      "commit": "6ecfb1ebfeaadf9cba48029e16c53dfc1136365d",
+      "computedHash": "7571174957bb1c6c5f20d2aa283779b1bf858ae25537679bd5d215c95080fa67",
+      "skillPath": "skills/react-accessibility-review/SKILL.md",
+      "source": "saizul/nextjs-react-skills",
+      "sourceType": "github"
+    },
+    "react-performance-review": {
+      "commit": "6ecfb1ebfeaadf9cba48029e16c53dfc1136365d",
+      "computedHash": "a5721fc581b187a55a3b24672601d9580120fdef2c57c34956186cd51e10064f",
+      "skillPath": "skills/react-performance-review/SKILL.md",
+      "source": "saizul/nextjs-react-skills",
+      "sourceType": "github"
+    },
+    "react-testing": {
+      "commit": "6ecfb1ebfeaadf9cba48029e16c53dfc1136365d",
+      "computedHash": "62632542b7bd5128cb8b77dc33660c61007164b23f6ade9d02e3a109d53e274a",
+      "skillPath": "skills/react-testing/SKILL.md",
+      "source": "saizul/nextjs-react-skills",
+      "sourceType": "github"
+    },
+    "server-actions-security": {
+      "commit": "6ecfb1ebfeaadf9cba48029e16c53dfc1136365d",
+      "computedHash": "2a2c1f5c7af15388708e68e3661a24ba9170982472932e730fca38d66ccfe6d0",
+      "skillPath": "skills/server-actions-security/SKILL.md",
+      "source": "saizul/nextjs-react-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
