@@ -34,14 +34,16 @@ One university support platform with two portals on one backend. Students get a 
 
 ## Commands
 
-`TODO: fill after scaffolding (task T-001)`. Do not guess commands. Until T-001 lands, none of these exist.
+Verified in T-001 (Windows + Git Bash). Don't guess others; the `*-build-test-verify` skills have the full lists. The DB listens on host port **5433** (override with `DB_HOST_PORT`).
 
 | Purpose | Command |
 |---|---|
-| Local stack up | `TODO: fill after scaffolding (task T-001)` |
-| Backend lint / types / tests | `TODO: fill after scaffolding (task T-001)` |
-| Migrations check | `TODO: fill after scaffolding (task T-001)` |
-| Frontend lint / typecheck / tests / build | `TODO: fill after scaffolding (task T-001)` |
+| Local stack up | `docker compose up -d --wait db` (from `ai-action/`); full stack: `docker compose --profile full up` |
+| Backend setup + run | in `backend/`: `uv sync`, `cp .env.example .env`, `uv run python manage.py migrate`, `uv run uvicorn config.asgi:application --env-file .env --reload --port 8000 --no-access-log` |
+| Backend lint / types / tests | in `backend/`: `uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest -q` |
+| Migrations check | in `backend/`: `uv run python manage.py makemigrations --check --dry-run` |
+| Frontend setup + run | in `frontend/`: `npm ci`, `cp .env.example .env.local`, `npm run dev` |
+| Frontend lint / typecheck / tests / build | in `frontend/`: `npm run lint && npm run typecheck && npm test -- --run && npm run build` |
 | Seed demo data | `TODO: fill after task T-007` |
 | E2E safety suite | `TODO: fill after task T-025` |
 

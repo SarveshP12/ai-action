@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: AI ACTION API
+  version: v1
+  description: SMART Wellbeing & Belonging platform API.
+paths:
+  /api/v1/health:
+    get:
+      operationId: v1_health_retrieve
+      description: Liveness check. Public, no data. T-002 adds DB, detector and Gemini-breaker
+        checks.
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+components:
+  schemas:
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+        version:
+          type: string
+      required:
+      - status
+      - version

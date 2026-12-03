@@ -14,8 +14,8 @@ When the PRD and the brief disagree, the PRD wins and the conflict is logged her
 | [D-03](#d-03) | Requirement ID scheme | DECIDED |
 | [D-04](#d-04) | API prefix `/api/v1/` | DECIDED |
 | [D-05](#d-05) | WCAG 2.2 AA (PRD) over 2.1 AA (setup prompt) | DECIDED |
-| [D-06](#d-06) | Next.js 16 `proxy.ts` replaces "middleware" | PROPOSED |
-| [D-07](#d-07) | Hosting: API host and Postgres host | DECISION NEEDED |
+| [D-06](#d-06) | Next.js 16 `proxy.ts` replaces "middleware" | DECIDED |
+| [D-07](#d-07) | Hosting: Vercel + Render (API) + Neon (Postgres) | DECIDED |
 | [D-08](#d-08) | Cookies across domains: proxy the API through Next.js | PROPOSED |
 | [D-09](#d-09) | Styling: Tailwind + shadcn/ui | DECIDED |
 | [D-10](#d-10) | The 15 department names | DECISION NEEDED |
@@ -37,6 +37,7 @@ When the PRD and the brief disagree, the PRD wins and the conflict is logged her
 | [D-26](#d-26) | Crisis helpline set and campus security number | DECISION NEEDED |
 | [D-27](#d-27) | Day-1 gate timing (3 Dec) | DECIDED |
 | [D-28](#d-28) | Neon vendor skill install deferred | DECIDED |
+| [D-29](#d-29) | OpenAPI schema visibility in production | DECISION NEEDED |
 
 ---
 
@@ -62,15 +63,16 @@ PRD §9.3 lists `/api/...`. The setup prompt asks for `/api/v1/` versioning. Eve
 PRD §7 says WCAG **2.2** AA. The setup prompt says 2.1 AA. 2.2 AA is a superset, so the PRD wins: skills and agents target WCAG 2.2 AA.
 
 ## D-06
-**Next.js 16 route guard file.** PROPOSED.
-PRD §6.1/§9 say "Next.js middleware". In Next.js 16, `middleware.ts` was renamed to `proxy.ts` (export `proxy`). Use `proxy.ts`, and confirm against the installed version in T-001. If the installed version still uses `middleware.ts`, use that and update this entry.
+**Next.js 16 route guard file.** DECIDED (T-001, 3 Dec 2026).
+PRD §6.1/§9 say "Next.js middleware". In Next.js 16, `middleware.ts` was renamed to `proxy.ts` (export `proxy`). Verified on the installed **Next.js 16.5.0**: a probe `src/proxy.ts` exporting `proxy()` appears in `npm run build` output as `ƒ Proxy (Middleware)`, and the bundled docs (`node_modules/next/dist/docs/app/api-reference/file-conventions/proxy.md`) mark `middleware` as deprecated. Use **`frontend/src/proxy.ts`**.
+Also note for T-004: the scaffold enables `cacheComponents: true`, so layouts that read `cookies()` need a `<Suspense>` boundary.
 
 ## D-07
-**Hosting.** DECISION NEEDED (PRD: "decide by 3 Dec").
+**Hosting.** DECIDED (3 Dec 2026).
 Frontend: **Vercel** (fixed by the PRD).
-API: Render, Railway or Fly.io. **Proposed: Render** (free web service plus env groups, a simple Docker or native Python deploy, and a health-check path).
-Postgres: Neon or Supabase. **Proposed: Neon** (pgvector supported, branching for previews). Supabase's auth/client SDKs are not used either way.
-Blocks: T-002, T-026, the `ci-cd-pipeline` skill, and the Neon vendor skill ([D-28](#d-28)).
+API: **Render** (free web service plus env groups, a simple Docker or native Python deploy, and a health-check path). Alternatives considered: Railway, Fly.io.
+Postgres: **Neon** (pgvector supported, branching for previews). Alternative considered: Supabase (its auth/client SDKs would not have been used either way).
+Unblocks: T-002, T-026, the `ci-cd-pipeline` skill, and the Neon vendor skill install ([D-28](#d-28)).
 
 ## D-08
 **Cookies across domains.** PROPOSED.
@@ -154,6 +156,11 @@ NFR-4 requires that prompts are not used for training. Per Google's terms, free-
 
 ## D-28
 **Neon vendor skill.** DECIDED. `neondatabase/agent-skills` is installed only once [D-07](#d-07) picks Neon. Until then it is listed in `docs/tooling.md` as "needs human".
+
+## D-29
+**OpenAPI schema visibility in production.** DECISION NEEDED (raised by the T-001 security review).
+`/api/v1/schema/` is public in every environment (no data in it); Swagger UI is dev-only. Once T-004 lands, the public schema lists every `/staff/*` endpoint for anyone.
+Options: (a) keep public, so the pitch can show the typed contract (NFR-13); (b) mount the schema only when `DEBUG`; (c) in prod, require `IsSystemAdmin` via `SPECTACULAR_SETTINGS["SERVE_PERMISSIONS"]`. **Proposed: (c)**, done in T-004 when roles exist. The committed `backend/schema.yml` still documents the contract for the team.
 
 ## Ponytail conflict notes
 

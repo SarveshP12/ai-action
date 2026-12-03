@@ -12,7 +12,7 @@ This is the human index of the DRF API. It is **planned** until each owning task
 
 | Method | Path | Role | Purpose | Task |
 |---|---|---|---|---|
-| GET | `/api/v1/health` | public | DB + CrisisDetector + Gemini breaker status, git SHA | T-002 |
+| GET | `/api/v1/health` | public | DB + CrisisDetector + Gemini breaker status, git SHA (stub returning `{"status","version"}` shipped in T-001) | T-002 |
 | POST | `/api/v1/auth/login` | public | email/password → sets `access`/`refresh` cookies; returns `me` | T-004 |
 | POST | `/api/v1/auth/refresh` | cookie | rotate refresh, new access | T-004 |
 | POST | `/api/v1/auth/logout` | any | blacklist refresh, clear cookies | T-004 |

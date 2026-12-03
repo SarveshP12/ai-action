@@ -13,7 +13,7 @@
 | Depends on | none |
 | Blocks | [T-002](../../phase-1-foundations/T-002-deploy-skeleton/README.md), [T-003](../../phase-1-foundations/T-003-ci-pipeline/README.md), [T-004](../../phase-1-foundations/T-004-auth-role-routing/README.md) |
 | Owner | unassigned |
-| Status | todo |
+| Status | in review |
 
 ## 2. Summary
 

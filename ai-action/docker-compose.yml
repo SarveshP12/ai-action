@@ -1,0 +1,50 @@
+# Local stack. Default: `docker compose up -d db` (Postgres 16 + pgvector only).
+# Everything: `docker compose --profile full up` (db + api + web).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ai_action
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres # local dev only
+    ports:
+      # 5433 on the host avoids clashing with a local Postgres; override with DB_HOST_PORT.
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_action"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  api:
+    profiles: ["full"]
+    build: ./backend
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      DATABASE_URL: postgres://postgres:postgres@db:5432/ai_action
+      ALLOWED_HOSTS: "localhost,127.0.0.1,api"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    profiles: ["full"]
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --hostname 0.0.0.0"
+    environment:
+      API_INTERNAL_URL: http://api:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

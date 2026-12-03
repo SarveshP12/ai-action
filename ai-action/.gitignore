@@ -16,7 +16,6 @@ __pycache__/
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/
-backend/schema.yml
 backend/staticfiles/
 
 # Node / Next.js
